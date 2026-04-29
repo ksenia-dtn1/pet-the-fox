@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Погладь лису 🦊</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦊</text></svg>">
+    <meta name="description" content="Быстрая игра для снятия стресса. Погладь лису и получи позитивную эмоцию!">
+</head>
+<body>
+    <div class="game-container">
+        <header class="game-header">
+            <h1>🦊 Погладь лису</h1>
+            <p class="subtitle">Кликай на лису, чтобы погладить её! Она любит внимание.</p>
+        </header>
+        <main class="game-area" id="gameArea">
+            <!-- Кусты для поиска лисы -->
+            <div class="bush bush-1"></div>
+            <div class="bush bush-2"></div>
+            <div class="bush bush-3"></div>
+            <div class="bush bush-4"></div>
+            
+            <!-- Реалистичная лиса -->
+            <div class="fox" id="fox">
+                <div class="fox-sprite" id="foxSprite">
+                    <!-- SVG лисы встроен напрямую для надежности -->
+                    <svg class="fox-body" viewBox="0 0 200 200">
+                        <!-- Тело лисы -->
+                        <path class="fox-fur" d="M70,140 Q50,100 70,70 Q80,50 100,50 Q120,50 130,70 Q150,100 130,140 Q120,160 100,160 Q80,160 70,140 Z"/>
+                        
+                        <!-- Голова -->
+                        <ellipse class="fox-head" cx="100" cy="60" rx="35" ry="30"/>
+                        
+                        <!-- Мордочка -->
+                        <ellipse class="fox-snout" cx="100" cy="65" rx="15" ry="12"/>
+                        
+                        <!-- Нос -->
+                        <circle class="fox-nose" cx="100" cy="70" r="4"/>
+                        
+                        <!-- Глаза -->
+                        <ellipse class="fox-eye left" cx="85" cy="55" rx="6" ry="8"/>
+                        <ellipse class="fox-eye right" cx="115" cy="55" rx="6" ry="8"/>
+                        <circle class="fox-pupil left" cx="85" cy="55" r="3"/>
+                        <circle class="fox-pupil right" cx="115" cy="55" r="3"/>
+                        
+                        <!-- Уши -->
+                        <path class="fox-ear left" d="M75,40 Q70,20 65,40 Z"/>
+                        <path class="fox-ear right" d="M125,40 Q130,20 135,40 Z"/>
+                        
+                        <!-- Хвост -->
+                        <path class="fox-tail" d="M130,140 Q160,120 150,170 Q140,160 130,150 Z"/>
+                        
+                        <!-- Лапы -->
+                        <ellipse class="fox-paw front-left" cx="80" cy="140" rx="8" ry="5"/>
+                        <ellipse class="fox-paw front-right" cx="120" cy="140" rx="8" ry="5"/>
+                        <ellipse class="fox-paw back-left" cx="70" cy="155" rx="8" ry="5"/>
+                        <ellipse class="fox-paw back-right" cx="130" cy="155" rx="8" ry="5"/>
+                    </svg>
+                </div>
+                <div class="interaction-feedback" id="feedback">❤️</div>
+            </div>
+            
+            <!-- Инструкции -->
+            <div class="instructions">
+                <p id="instructionText">Подсказка: <strong>Кликай/Тапай на лису!</strong></p>
+                <p class="hint" id="hintText">Лиса может спрятаться за кустом... найди её!</p>
+            </div>
+        </main>
+        <footer class="game-footer">
+            <div class="stats">
+                <div class="stat" id="petCounter">Поглажено: <span>0</span> раз</div>
+                <div class="stat">Время игры: <span id="timer">0</span>с</div>
+            </div>
+            <p class="share-text">Поделись с коллегой в <strong>Chatzone</strong>! 😊</p>
+            <button class="restart-btn" id="restartBtn">Начать заново</button>
+        </footer>
+        <div class="fallback-message" id="fallbackMessage">
+            <p>Кажется, лиса убежала... Попробуй обновить страницу. 🦊</p>
+        </div>
+    </div>
+    
+    <audio id="petSound" preload="auto">
+        <source src="assets/pet-sound.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="moveSound" preload="auto">
+        <source src="assets/move-sound.mp3" type="audio/mpeg">
+    </audio>
+    
+    <script src="script.js"></script>
+</body>
+</html>
